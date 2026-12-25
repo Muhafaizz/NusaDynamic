@@ -7,10 +7,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.405'
       - run: dotnet run --project Tests -c Release
@@ -29,7 +29,7 @@ jobs:
           if ($proc.ExitCode -ne 0) { Get-Content artifacts/smoke/smoke-failure.txt -ErrorAction SilentlyContinue
             throw "Smoke failed ($($proc.ExitCode))" }
           if ((Get-ChildItem $dir -Filter 'tab-*.png').Count -ne 15) { throw 'Missing tab captures' }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: Nusa-smoke
@@ -54,7 +54,7 @@ jobs:
             "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)"
           } | Set-Content SHA256SUMS.txt -Encoding ascii
           Get-Content SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Nusa-Windows-x64-build
           path: |
