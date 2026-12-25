@@ -7,6 +7,15 @@ public record Todo(string Name, DateTime Created, DateOnly Day, bool Done = fals
 public record Cue(double Time, string Words);
 public class State
 {
+    public bool Eco { get; set; }
+    public bool Gaming { get; set; }
+    public bool AutoUpdate { get; set; }
+    public DateTimeOffset CheckedAt { get; set; }
+    public int Palette { get; set; }
+    public int Alpha { get; set; } = 96;
+    public int Zoom { get; set; } = 100;
+    public int SamplingSeconds => Eco ? 10 : 5;
+    public int SensorSeconds => Eco ? 9 : 3;
     public string Zone { get; set; } = "";
     public string City { get; set; } = "Makassar";
     public string Notes { get; set; } = "";
@@ -14,7 +23,7 @@ public class State
     public Dictionary<DateOnly, Dictionary<string, int>> Usage { get; set; } = [];
     public void Sample(string process, DateTime end, int seconds)
     {
-        if (seconds is <= 0 or > 10 || string.IsNullOrEmpty(process))
+        if (seconds is <= 0 or > 12 || string.IsNullOrEmpty(process))
             return;
         for (int i = 1; i <= seconds; i++)
         {

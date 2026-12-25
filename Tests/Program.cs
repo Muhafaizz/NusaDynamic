@@ -98,6 +98,30 @@ try
     }
     catch (InvalidDataException) { invalid = true; }
     Check(invalid, "reject damaged Office zip");
+    Check(Catalog.Assistants.Length == 18 && Catalog.Assistants.Select(x => x.Address).Distinct().Count() == 18, "18 distinct AI destinations");
+    Check(Catalog.Assistants.All(x => new Uri(x.Address).Scheme == "https" && File.Exists(Path.Combine(AppContext.BaseDirectory, "../../../../App/Assets", x.Icon + ".png"))), "AI logo files and HTTPS URLs");
+    Check(ScreenPolicy.Covers(0, 0, 1920, 1080, 1920, 1080), "full primary display");
+    Check(!ScreenPolicy.Covers(0, 0, 1920, 1040, 1920, 1080), "maximized window with taskbar");
+    Check(!ScreenPolicy.Covers(1920, 0, 3840, 1080, 1920, 1080), "external screen does not hide main island");
+    var options = new State();
+    Check(!options.AutoUpdate && !options.Gaming && options.SamplingSeconds == 5 && options.SensorSeconds == 3, "defaults");
+    options.Gaming = options.AutoUpdate = options.Eco = true;
+    options.Palette = 2;
+    options.Alpha = 80;
+    options.Zoom = 110;
+    options.Write(P("prefs.json"));
+    var prefs = State.Read(P("prefs.json"));
+    Check(prefs.Gaming && prefs.AutoUpdate && prefs.Eco && prefs.SamplingSeconds == 10 && prefs.SensorSeconds == 9 && prefs.Palette == 2 && prefs.Zoom == 110 && prefs.Alpha == 80, "preference persistence");
+    string Example(string tag, string host = "github.com", bool draft = false, string? digest = null, long size = 100) => System.Text.Json.JsonSerializer.Serialize(new[]{new{
+        tag_name=tag,draft,assets=new[]{new{name=UpdateOffer.AssetName,browser_download_url=$"https://{host}/{UpdateOffer.Repo}/releases/download/{tag}/{UpdateOffer.AssetName}",size,digest=digest??"sha256:"+new string('1',64)}}}});
+    Check(UpdateOffer.Find(Example("v0.2.0-beta.1")) == null, "no duplicate update");
+    Check(UpdateOffer.Find(Example("v0.1.0")) == null, "no downgrades");
+    Check(UpdateOffer.Find(Example("v0.2.0-beta.2"))?.Tag == "v0.2.0-beta.2", "newer beta");
+    Check(UpdateOffer.Find(Example("v0.2.0")) != null, "stable after beta");
+    Check(UpdateOffer.Find(Example("v1.1.0", "example.org")) == null, "reject unrelated origin");
+    Check(UpdateOffer.Find(Example("v1.1.0", draft: true)) == null, "skip drafts");
+    Check(UpdateOffer.Find(Example("v1.1.0", digest: "sha256:invalid")) == null, "reject malformed digest");
+    Check(UpdateOffer.Find(Example("v1.1.0", size: 999999999)) == null, "reject oversized update");
     Console.WriteLine($"{count} checks passed.");
 }
 finally { temp.Delete(true); }

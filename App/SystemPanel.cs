@@ -70,7 +70,7 @@ partial class Island
         }
         if (summary.Count == 0)
             right.Children.Add(T("Belum ada penggunaan tercatat.", 14, dim));
-        return Col(Pair(left, Scroll(right, 212), 284), T("Dihitung sejak Nusa berjalan. Sampling tiap 5 detik, berhenti setelah 1 menit tanpa input.", 12, dim));
+        return Col(Pair(left, Scroll(right, 212), 284), T($"Sampel tiap {state.SamplingSeconds} detik sejak Nusa berjalan. Berhenti setelah 1 menit tanpa input.", 12, dim));
     }
     static TVal? Wmi<TVal>(string scope, string query, Func<ManagementObjectCollection, TVal> read)
     {
@@ -151,7 +151,7 @@ partial class Island
         return Col(Pair(Col(Box(Col(T("Volume sistem", 14, white, true), Volume(203)), 8),
             Box(Col(T("Kecerahan layar", 14, white, true), Row(Glyph("\uE706", 17, mint), slider, level)), 8)), controls, 312),
             T("Tombol membuka pengaturan Windows. Kecerahan bergantung pada driver layar.", 12, dim),
-            Row(T("Nusa Island   /   0.1 beta", 13, mint, true, 340), B("Semua setelan", () => External("ms-settings:")), B("Keluar Nusa", Close)));
+            Row(T("Nusa   /   0.2 beta", 13, mint, true, 156), B(pending==null?"Preferensi Nusa":"Preferensi  •  Baru", Preferences, true, 151), B("Semua setelan", () => External("ms-settings:")), B("Keluar Nusa", Close)));
     }
     static string Percent(string? n) => n == null ? "—" : n + "%";
     static string Speed(double n) => n > 1048576 ? $"{n / 1048576:0.0} MB/s" : $"{n / 1024:0} KB/s";
@@ -206,8 +206,8 @@ partial class Island
             catch { foreach (var v in values) v.Text = "—"; }
             finally { polling = false; }
         }
-        pulse = () => { if (beats % 3 == 0) Update(); };
+        pulse = () => { if (beats % state.SensorSeconds == 0) Update(); };
         Update();
-        return Col(T("Aktivitas sistem", 21, white, true), grid, T("Setiap 3 detik  ·  — berarti data tidak tersedia. Suhu zona ACPI bisa berbeda dari suhu CPU.", 12, dim));
+        return Col(T("Aktivitas sistem", 21, white, true), grid, T($"Setiap {state.SensorSeconds} detik  ·  — berarti data tidak tersedia. Suhu zona ACPI bisa berbeda dari suhu CPU.", 12, dim));
     }
 }

@@ -1,11 +1,12 @@
-# Pengujian Nusa Island 0.1 beta
+# Pengujian Nusa Island 0.2.0 beta 1
 
 ## Bukti uji lokal
 
 - Build Release win-x64 dari Linux dengan SDK .NET 10.0.405 dan paket terkunci berhasil. File PE Windows GUI x64 sudah dihasilkan.
-- 35 pemeriksaan logika lulus. Daftar lengkap ada di HASIL-UJI.txt. Pengujian mencakup pergantian hari, tahun kabisat, zona waktu, filter, retensi dan penyimpanan, LRC, timer, pencarian serta konversi.
+- 50 pemeriksaan logika lulus. Daftar lengkap ada di HASIL-UJI.txt. Pengujian mencakup pergantian hari, tahun kabisat, zona waktu, filter, retensi dan penyimpanan, LRC, timer, pencarian serta konversi.
 - Pembaca python-docx dan openpyxl berhasil membaca hasil uji DOCX dan XLSX. Nilai 001 tetap berupa teks, demikian pula string yang diawali tanda sama dengan di XLSX.
 - Permintaan geocoding dan cuaca Makassar mengembalikan data yang diperlukan. Halaman HTML diperiksa dengan Chromium pada lebar 390, 768 dan 1280 piksel.
+- Mode --smoke --record menguji tugas, catatan, rak, pintasan AI, timer dan preferensi di profil sementara. Workflow juga memasang paket, mencocokkan hash EXE dan 19 aset, lalu menjalankan uninstaller. Periksa hasil tiap run di GitHub Actions.
 - Hasil di atas tidak menguji klik, sensor, pemutaran, konsumsi memori ataupun integrasi desktop fisik. Lihat Actions untuk hasil uji otomatis Windows yang terpisah.
 
 ## Pengujian di Windows sebelum rilis
@@ -25,3 +26,7 @@ Gunakan salinan data contoh yang tidak sensitif. Catat versi Windows, CPU, GPU, 
 - [ ] Coba keenam wallpaper dan pintasan AI. Uji kota valid dan tak dikenal, koneksi terputus, timer selesai dan jeda.
 - [ ] Catat rata-rata CPU, memori aktif serta puncak dari Task Manager selama 5 menit diam, 5 menit panel Sistem dan 5 menit setelah 30 siklus buka-tutup. Ulang pada laptop kelas rendah dan menengah.
 - [ ] Tinjau privasi, pindai hasil build, periksa dependensi, tanda tangani paket dengan identitas penerbit jika tersedia, dan cek ulang hash sebelum membuat rilis.
+
+- [ ] Aktifkan lalu matikan saat masuk, uji login ulang dan cek penghapusan entri setelah uninstall.
+- [ ] Bandingkan Eco aktif dan nonaktif. Uji Gaming dengan F11 di monitor utama dan sekunder, lalu pastikan garis kembali.
+- [ ] Buka lagi setiap tema, opasitas dan skala. Uji pembaruan saat tersedia versi baru dari repositori resmi.

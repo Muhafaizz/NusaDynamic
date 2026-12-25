@@ -1,5 +1,8 @@
-NUSA ISLAND 0.1 BETA  |  Windows x64
+NUSA ISLAND 0.2.0 BETA 1  |  Windows x64
 https://github.com/Muhafaizz/NusaDynamic
+
+Jika menggunakan Nusa-Setup-x64.exe, ikuti wizard instalasi per pengguna.
+Untuk menghapusnya, gunakan Pengaturan Windows > Aplikasi.
 
 1. Ekstrak seluruh ZIP ke folder yang bisa ditulis, misalnya Documents.
    Biarkan folder Assets di sebelah Nusa.exe. Jangan buka dari dalam ZIP.
@@ -17,7 +20,7 @@ https://github.com/Muhafaizz/NusaDynamic
 URUTAN IKON DARI KIRI
 01 Media       Putar musik di aplikasi lain, buka Media, pilih LRC jika punya.
 02 Cari        Ketik sebagian nama lalu Enter. Klik hasil untuk membuka Explorer.
-03 AI          Klik logo untuk membuka situs di browser bawaan.
+03 AI          Pilih 01-06, 07-12 atau 13-18. Klik logo untuk membuka situs.
 04 Kalender    Pilih tanggal untuk melihat atau menambah tugas. Klik zona untuk
                mengubah jam tampilan. Kini kembali ke tanggal hari ini.
 05 Tugas       Klik kotak untuk selesai. Ikon × menghapus tugas langsung.
@@ -33,5 +36,14 @@ URUTAN IKON DARI KIRI
 13 Cuaca       Masukkan kota lalu klik Cek cuaca. Memerlukan internet.
 14 Timer       Atur menit, mulai, jeda, lanjutkan atau reset.
 15 Pengaturan  Volume, kecerahan, pintasan Windows dan Keluar Nusa.
+
+PENGATURAN > PREFERENSI NUSA
+Eco memperlambat sampling ke 10 detik dan sensor ke 9 detik.
+Gaming menyembunyikan panel pada jendela layar penuh di monitor utama.
+Saat masuk menjalankan Nusa setelah login akun Windows ini.
+Nonaktifkan opsi ini sebelum memindahkan atau menghapus versi portable.
+Auto Update memeriksa GitHub berkala, termasuk versi beta. Klik Pasang lalu
+konfirmasi untuk mengunduh, memverifikasi dan menjalankan installer.
+Pilih warna, opasitas dan ukuran. Ukuran berlaku saat panel dibuka kembali.
 
 Baca README.md dan UJI-WINDOWS.md di repositori untuk batasan dan uji manual.

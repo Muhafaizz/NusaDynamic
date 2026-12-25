@@ -33,4 +33,19 @@ PASS 32 recursive case-insensitive file match
 PASS 33 no blank search
 PASS 34 search cancellation
 PASS 35 reject damaged Office zip
-35 checks passed.
+PASS 36 18 distinct AI destinations
+PASS 37 AI logo files and HTTPS URLs
+PASS 38 full primary display
+PASS 39 maximized window with taskbar
+PASS 40 external screen does not hide main island
+PASS 41 defaults
+PASS 42 preference persistence
+PASS 43 no duplicate update
+PASS 44 no downgrades
+PASS 45 newer beta
+PASS 46 stable after beta
+PASS 47 reject unrelated origin
+PASS 48 skip drafts
+PASS 49 reject malformed digest
+PASS 50 reject oversized update
+50 checks passed.

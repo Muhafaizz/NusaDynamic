@@ -39,7 +39,8 @@ public partial class App : Application
 }
 static class Ui
 {
-    public const string mint = "#59F3DE", dim = "#C5C4D6", white = "#FCFBFF", dark = "#10141C", glass = "#19FFFFFF";
+    public static string mint = "#59F3DE";
+    public const string dim = "#C5C4D6", white = "#FCFBFF", dark = "#10141C", glass = "#19FFFFFF";
     public static Brush Ink(string color)
     {
         var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
@@ -188,7 +189,7 @@ partial class Island : Window
         UseLayoutRounding = true;
         AllowDrop = true;
         WindowStartupLocation = WindowStartupLocation.Manual;
-        var backdrop = new LinearGradientBrush { StartPoint = new(0, 0), EndPoint = new(.23, 1) };
+        backdrop = new LinearGradientBrush { StartPoint = new(0, 0), EndPoint = new(.23, 1) };
         backdrop.GradientStops.Add(new((Color)ColorConverter.ConvertFromString("#F248405F"), 0));
         backdrop.GradientStops.Add(new((Color)ColorConverter.ConvertFromString("#F521202F"), .44));
         backdrop.GradientStops.Add(new((Color)ColorConverter.ConvertFromString("#FA101117"), 1));
@@ -201,6 +202,7 @@ partial class Island : Window
             BorderBrush = Ink("#32FFFFFF"),
             Child = Col(tabs, body)
         });
+        ApplyTheme();
         bubble = Box(toast, 8, "#FC383345");
         bubble.VerticalAlignment = VerticalAlignment.Bottom;
         bubble.HorizontalAlignment = HorizontalAlignment.Center;
@@ -239,12 +241,14 @@ partial class Island : Window
         tick.Tick += (_, _) =>
         {
             beats += (int)tick.Interval.TotalSeconds;
-            if (Environment.TickCount64 - lastSample >= 4800 && !smoke)
+            if (Environment.TickCount64 - lastSample >= state.SamplingSeconds * 1000 - 200 && !smoke)
                 Track();
             if (beats >= 60)
             {
                 Save();
                 beats = 0;
+                if (!smoke && state.AutoUpdate && DateTimeOffset.UtcNow - state.CheckedAt >= TimeSpan.FromHours(24))
+                    _ = CheckUpdates(false);
             }
             if (DateTime.Now > noticeEnd)
                 bubble.Visibility = Visibility.Collapsed;
@@ -252,7 +256,7 @@ partial class Island : Window
             {
                 clock.Reset();
                 System.Media.SystemSounds.Exclamation.Play();
-                bool wasClosed = !expanded;
+                bool wasClosed = !expanded && !gameHidden;
                 if (wasClosed)
                 {
                     current = 13;
@@ -265,8 +269,8 @@ partial class Island : Window
             if (expanded)
                 pulse?.Invoke();
         };
-        Closed += (_, _) => { tick.Stop(); Save(); CleanupShelf(); if (smoke) Directory.Delete(folder, true); };
-        Loaded += async (_, _) => { tick.Start(); if (test) await Smoke(); };
+        Closed += (_, _) => { gameWatch.Stop(); tick.Stop(); Save(); CleanupShelf(); if (smoke) Directory.Delete(folder, true); };
+        Loaded += async (_, _) => { tick.Start(); if (test) await Smoke(); else StartOptions(); };
         if (!test)
             Application.Current.DispatcherUnhandledException += (_, e) => { e.Handled = true; Tell(e.Exception.Message); };
         ClosePanel();
@@ -303,11 +307,11 @@ partial class Island : Window
     {
         hover.Stop();
         leave.Stop();
-        if (expanded)
+        if (expanded || gameHidden || (!smoke && state.Gaming && Fullscreen()))
             return;
         expanded = true;
         tick.Interval = TimeSpan.FromSeconds(1);
-        double scale = Math.Min(1, Math.Min(SystemParameters.PrimaryScreenWidth / 680, SystemParameters.PrimaryScreenHeight / 336));
+        double scale = Math.Min(Math.Clamp(state.Zoom, 80, 120) / 100d, Math.Min(SystemParameters.PrimaryScreenWidth / 680, SystemParameters.PrimaryScreenHeight / 336));
         Width = 680 * scale;
         Height = 336 * scale;
         Left = (SystemParameters.PrimaryScreenWidth - Width) / 2;
@@ -315,13 +319,13 @@ partial class Island : Window
         surface.LayoutTransform = new ScaleTransform(scale, scale);
         Content = surface;
         Navigate(current);
-        if (SystemParameters.ClientAreaAnimation && !smoke)
+        if (SystemParameters.ClientAreaAnimation && !smoke && !state.Eco)
             surface.BeginAnimation(OpacityProperty, new DoubleAnimation(.35, 1, TimeSpan.FromMilliseconds(140)));
     }
     void ClosePanel()
     {
         expanded = false;
-        tick.Interval = TimeSpan.FromSeconds(clock.Running ? 1 : 5);
+        tick.Interval = TimeSpan.FromSeconds(clock.Running ? 1 : state.SamplingSeconds);
         hover.Stop();
         leave.Stop();
         pulse = null;
@@ -339,6 +343,7 @@ partial class Island : Window
     void Navigate(int tab)
     {
         current = tab;
+        showingOptions = false;
         version++;
         pulse = null;
         searchToken?.Cancel();
@@ -404,6 +409,8 @@ partial class Island : Window
                 if (bytes.ToArray().Length < 100)
                     throw new InvalidDataException("PDF");
             }
+            if (smoke && Environment.GetCommandLineArgs().Contains("--record"))
+                await RecordTests();
             ClosePanel();
             Application.Current.Shutdown(0);
         }

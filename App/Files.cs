@@ -68,12 +68,12 @@ partial class Island
         if (data.GetDataPresent(DataFormats.FileDrop) && data.GetData(DataFormats.FileDrop) is string[] paths)
         {
             foreach (var path in paths.Take(150))
-            if (File.Exists(path) || Directory.Exists(path))
-            {
-                var entry = new Piece(Path.GetFileName(path), path, null);
-                if (!shelf.Contains(entry))
-                    shelf.Insert(0, entry);
-            }
+                if (File.Exists(path) || Directory.Exists(path))
+                {
+                    var entry = new Piece(Path.GetFileName(path), path, null);
+                    if (!shelf.Contains(entry))
+                        shelf.Insert(0, entry);
+                }
         }
         else if (data.GetData(DataFormats.Bitmap) is BitmapSource pic)
         {
@@ -116,12 +116,12 @@ partial class Island
         var obj = new DataObject();
         var paths = new StringCollection();
         foreach (var p in pieces)
-        if (p.Path is { } path)
-        {
-            if (!File.Exists(path) && !Directory.Exists(path))
-                throw new IOException("Item sudah berpindah atau dihapus.");
-            paths.Add(path);
-        }
+            if (p.Path is { } path)
+            {
+                if (!File.Exists(path) && !Directory.Exists(path))
+                    throw new IOException("Item sudah berpindah atau dihapus.");
+                paths.Add(path);
+            }
         if (paths.Count > 0)
             obj.SetFileDropList(paths);
         if (pieces.Any(p => p.Text != null))
@@ -233,24 +233,29 @@ partial class Island
         }
         return Col(Row(field, B("Cari", Search, true, 90), B("Pilih folder", Folder, false, 129)), info, Scroll(results, 180));
     }
+    int aiPage;
     UIElement AI()
     {
-        var panel = new UniformGrid { Columns = 3, Rows = 2, Height = 200 };
-        foreach (var (name, file, url) in new[]{
-            ("ChatGPT","openai","chatgpt.com"),("Gemini","gemini-color","gemini.google.com"),("Claude","claude-color","claude.ai"),
-            ("Meta AI","meta-color","www.meta.ai"),("Perplexity","perplexity-color","www.perplexity.ai"),("Grok","grok","grok.com")})
+        var panel = new UniformGrid { Columns = 3, Rows = 2, Height = 197 };
+        var select = Row(T("Asisten AI", 20, white, true, 206), T("18 pintasan", 13, dim, false, 174));
+        for (int i = 0; i < 3; i++)
+        {
+            int page = i;
+            select.Children.Add(B($"{i * 6 + 1:00}–{i * 6 + 6:00}", () => { aiPage = page; Navigate(2); }, i == aiPage, 76));
+        }
+        foreach (var (name, file, url) in Catalog.Assistants.Skip(aiPage * 6).Take(6))
         {
             UIElement logo;
             try
             {
-                logo = Box(new Image { Source = Picture(Asset(file), 60), Width = 30, Height = 30 }, 8, "#FFF8FAFF");
+                logo = Box(new Image { Source = Picture(Asset(file), 64), Width = 30, Height = 30 }, 8, "#FFF8FAFF");
             }
-            catch { logo = T(name[..1], 28, mint, true); }
-            var b = B(Row(logo, T(name, 16, white, true)), () => External("https://" + url + "/"));
+            catch when (!smoke) { logo = T(name[..1], 28, mint, true); }
+            var b = B(Row(logo, T(name, 15, white, true)), () => External(url));
             b.ToolTip = url;
             panel.Children.Add(b);
         }
-        return Col(T("Asisten AI", 20, white, true), panel);
+        return Col(select, panel);
     }
     [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     static extern bool SystemParametersInfo(uint action, uint param, string value, uint flags);

@@ -21,12 +21,13 @@ jobs:
         run: |
           $dir = New-Item -Type Directory artifacts/smoke
           $app = (Resolve-Path artifacts/portable/Nusa.exe).Path
-          $proc = Start-Process $app -ArgumentList '--smoke' -WorkingDirectory $dir.FullName -PassThru
+          $proc = Start-Process $app -ArgumentList '--smoke --record' -WorkingDirectory $dir.FullName -PassThru
           if (-not $proc.WaitForExit(120000)) {
             $proc.Kill()
             throw 'Nusa timed out'
           }
-          if ($proc.ExitCode -ne 0) { throw "Smoke failed ($($proc.ExitCode))" }
+          if ($proc.ExitCode -ne 0) { Get-Content artifacts/smoke/smoke-failure.txt -ErrorAction SilentlyContinue
+            throw "Smoke failed ($($proc.ExitCode))" }
           if ((Get-ChildItem $dir -Filter 'tab-*.png').Count -ne 15) { throw 'Missing tab captures' }
       - uses: actions/upload-artifact@v4
         if: always()
@@ -37,11 +38,26 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item -Recurse Licenses artifacts/portable/
-          Copy-Item README.md,PANDUAN.txt artifacts/portable/
+          Copy-Item PANDUAN.txt,UJI-WINDOWS.md artifacts/portable/
           Remove-Item artifacts/portable/*.pdb -ErrorAction SilentlyContinue
+          $compiler = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup unavailable' }
+          }
+          & $compiler installer/Nusa.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed' }
+          ./installer/Test-Windows.ps1
           Compress-Archive -Path artifacts/portable/* -DestinationPath artifacts/Nusa-Windows-x64.zip
-          Get-FileHash artifacts/Nusa-Windows-x64.zip
+          Set-Location artifacts
+          Get-FileHash Nusa-Windows-x64.zip,Nusa-Setup-x64.exe | ForEach-Object {
+            "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)"
+          } | Set-Content SHA256SUMS.txt -Encoding ascii
+          Get-Content SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Nusa-Windows-x64-build
-          path: artifacts/Nusa-Windows-x64.zip
+          path: |
+            artifacts/Nusa-Windows-x64.zip
+            artifacts/Nusa-Setup-x64.exe
+            artifacts/SHA256SUMS.txt
