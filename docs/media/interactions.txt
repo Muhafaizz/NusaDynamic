@@ -1,0 +1,7 @@
+PASS Calendar adds task
+PASS Task completed
+PASS Saved notes
+PASS Shelf multi-select and export
+PASS AI page navigation
+PASS Countdown pauses
+PASS Theme and modes persist

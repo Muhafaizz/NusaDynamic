@@ -1,5 +1,9 @@
 name: Nusa Windows
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['docs/**', '*.md', '.github/workflows/publish-beta.yml']
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
