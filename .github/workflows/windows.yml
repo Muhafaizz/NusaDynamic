@@ -1,0 +1,47 @@
+name: Nusa Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.405'
+      - run: dotnet run --project Tests -c Release
+      - run: dotnet restore App --locked-mode
+      - run: dotnet publish App -c Release --no-restore -o artifacts/portable
+      - name: Render all tabs and test two PDF conversions
+        shell: pwsh
+        run: |
+          $dir = New-Item -Type Directory artifacts/smoke
+          $app = (Resolve-Path artifacts/portable/Nusa.exe).Path
+          $proc = Start-Process $app -ArgumentList '--smoke' -WorkingDirectory $dir.FullName -PassThru
+          if (-not $proc.WaitForExit(120000)) {
+            $proc.Kill()
+            throw 'Nusa timed out'
+          }
+          if ($proc.ExitCode -ne 0) { throw "Smoke failed ($($proc.ExitCode))" }
+          if ((Get-ChildItem $dir -Filter 'tab-*.png').Count -ne 15) { throw 'Missing tab captures' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nusa-smoke
+          path: artifacts/smoke
+      - name: Package beta
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse Licenses artifacts/portable/
+          Copy-Item README.md,PANDUAN.txt artifacts/portable/
+          Remove-Item artifacts/portable/*.pdb -ErrorAction SilentlyContinue
+          Compress-Archive -Path artifacts/portable/* -DestinationPath artifacts/Nusa-Windows-x64.zip
+          Get-FileHash artifacts/Nusa-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nusa-Windows-x64-build
+          path: artifacts/Nusa-Windows-x64.zip

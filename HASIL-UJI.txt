@@ -1,0 +1,36 @@
+PASS 01 December calendar first cell
+PASS 02 leap month
+PASS 03 Indonesian day
+PASS 04 ISO week
+PASS 05 UTC+8 rollover
+PASS 06 tasks today
+PASS 07 yesterday
+PASS 08 last seven dates
+PASS 09 checked sorted
+PASS 10 drop old samples
+PASS 11 foreground totals
+PASS 12 midnight split before
+PASS 13 midnight split after
+PASS 14 7-day retention across midnight
+PASS 15 skip suspended interval
+PASS 16 JSON persistence and replace
+PASS 17 pause countdown
+PASS 18 timer clamp
+PASS 19 timer reset
+PASS 20 time display
+PASS 21 LRC multiple stamps offset and order
+PASS 22 plain text not timed
+PASS 23 weather codes
+PASS 24 supported conversions only
+PASS 25 CSV escaping
+PASS 26 DOCX text
+PASS 27 XLSX literal data
+PASS 28 CSV formula guard
+PASS 29 TXT values
+PASS 30 SVG XML and text escaping
+PASS 31 columns after Z
+PASS 32 recursive case-insensitive file match
+PASS 33 no blank search
+PASS 34 search cancellation
+PASS 35 reject damaged Office zip
+35 checks passed.

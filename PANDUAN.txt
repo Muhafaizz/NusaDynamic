@@ -1,0 +1,37 @@
+NUSA ISLAND 0.1 BETA  |  Windows x64
+https://github.com/Muhafaizz/NusaDynamic
+
+1. Ekstrak seluruh ZIP ke folder yang bisa ditulis, misalnya Documents.
+   Biarkan folder Assets di sebelah Nusa.exe. Jangan buka dari dalam ZIP.
+2. Jalankan Nusa.exe sebagai pengguna biasa. Runtime .NET sudah disertakan.
+   Ini build beta tanpa tanda tangan penerbit. Periksa sumber dan hasil pemindaian
+   sebelum menjalankan. Jika ada peringatan, jangan matikan perlindungan Windows.
+3. Arahkan kursor ke garis kecil tepat di tengah tepi atas monitor utama.
+   Tunggu sebentar atau klik. Arahkan ke tiap ikon untuk melihat namanya.
+4. Tekan Esc untuk menciutkan panel. Untuk berhenti, buka ikon pengaturan
+   paling kanan lalu klik Keluar Nusa. Hanya satu salinan berjalan.
+5. Untuk menghapus, tutup aplikasi dan hapus folder hasil ekstrak.
+   Data lokal tetap ada di %LOCALAPPDATA%\NusaIsland. Cadangkan catatan dan
+   tugas sebelum menghapusnya. Ganti wallpaper dahulu jika memakai gambar Nusa.
+
+URUTAN IKON DARI KIRI
+01 Media       Putar musik di aplikasi lain, buka Media, pilih LRC jika punya.
+02 Cari        Ketik sebagian nama lalu Enter. Klik hasil untuk membuka Explorer.
+03 AI          Klik logo untuk membuka situs di browser bawaan.
+04 Kalender    Pilih tanggal untuk melihat atau menambah tugas. Klik zona untuk
+               mengubah jam tampilan. Kini kembali ke tanggal hari ini.
+05 Tugas       Klik kotak untuk selesai. Ikon × menghapus tugas langsung.
+06 Catatan     Satu catatan lokal tersimpan otomatis. Hindari menyimpan sandi.
+07 Rak         Seret masuk atau klik Tempel. Klik beberapa item untuk memilih.
+               Seret salah satu yang dipilih ke Explorer atau aplikasi lain.
+               Lepas dari rak tidak menghapus file asli. Rak hanya untuk satu sesi.
+08 Wallpaper   Pilih salah satu dari enam ilustrasi dan konfirmasi.
+09 Tangkapan   Pilih gambar, rekam area Windows 11 atau rekam aplikasi Game Bar.
+10 Konversi    Pilih file, format keluaran, lalu lokasi hasil.
+11 Sistem      Angka diperbarui saat panel ini dibuka. Tanda — berarti tak tersedia.
+12 Waktu layar Nama proses aktif dan durasi sejak Nusa dijalankan.
+13 Cuaca       Masukkan kota lalu klik Cek cuaca. Memerlukan internet.
+14 Timer       Atur menit, mulai, jeda, lanjutkan atau reset.
+15 Pengaturan  Volume, kecerahan, pintasan Windows dan Keluar Nusa.
+
+Baca README.md dan UJI-WINDOWS.md di repositori untuk batasan dan uji manual.
