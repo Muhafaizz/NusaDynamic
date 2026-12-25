@@ -6,6 +6,14 @@ Panel hover berbahasa Indonesia untuk Windows x64. Arahkan kursor ke garis di te
 
 [Petunjuk penggunaan](PANDUAN.txt) · [Pengujian Windows](UJI-WINDOWS.md) · [Status build](https://github.com/Muhafaizz/NusaDynamic/actions) · [Rilis](https://github.com/Muhafaizz/NusaDynamic/releases)
 
+## Unduh beta dan lihat tampilan
+
+[Galeri interaktif 15 panel](https://nusa-island-windows.upbeat-ape-1788.chatgpt.site) · [Build Windows yang diuji](https://github.com/Muhafaizz/NusaDynamic/actions/runs/51841445494)
+
+Masuk ke GitHub, buka build di atas, lalu pilih **Nusa-Windows-x64-build** di bagian **Artifacts**. Ekstrak ZIP luar dan ZIP di dalamnya. Artefak ini bersifat sementara. Jika sudah kedaluwarsa, ikuti petunjuk build di bawah.
+
+Build `9bc4e3e` lulus 35 uji logika, render 15 panel Windows dan dua pengujian pembuatan PDF. Uji ini belum memverifikasi perangkat fisik atau semua interaksi. SHA-256 Nusa.exe pada build tersebut adalah `84edef6b1724cd40cb522719ccfa7008dfba55ef28448341985091c06b16151a`.
+
 ## Menjalankan
 
 Ekstrak ZIP portable secara utuh, pertahankan folder Assets di samping Nusa.exe, lalu jalankan sebagai pengguna biasa. Runtime disertakan. Windows 10 x64 build 19041 merupakan batas target kompilasi. Rekam area memerlukan Windows 11 dengan Snipping Tool yang mendukung perekaman. Dukungan Windows 10 dan performa laptop kelas bawah belum diverifikasi. ZIP dari tombol Code di GitHub berisi sumber yang perlu dikompilasi.
