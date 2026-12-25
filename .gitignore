@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+artifacts/
+*.user
+*.pdb
+*.exe
+*.zip
+*.tmp
+smoke-failure.txt
+tab-*.png
