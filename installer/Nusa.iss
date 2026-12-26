@@ -1,8 +1,8 @@
 [Setup]
 AppId=NusaDynamic.Muhafaizz
 AppName=Nusa Island
-AppVersion=0.2.0-beta.1
-VersionInfoVersion=0.2.0.1
+AppVersion=0.3.0-beta.1
+VersionInfoVersion=0.3.0.1
 AppPublisher=Muhafaizz
 AppPublisherURL=https://github.com/Muhafaizz/NusaDynamic
 AppSupportURL=https://github.com/Muhafaizz/NusaDynamic/issues

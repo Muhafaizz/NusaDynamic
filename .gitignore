@@ -9,3 +9,6 @@ artifacts/
 *.tmp
 smoke-failure.txt
 tab-*.png
+/target/
+/frames/
+/data/
