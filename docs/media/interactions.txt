@@ -1,7 +1,1 @@
-PASS Calendar adds task
-PASS Task completed
-PASS Saved notes
-PASS Shelf multi-select and export
-PASS AI page navigation
-PASS Countdown pauses
-PASS Theme and modes persist
+PASS 15 panels, calendar add, task toggle, notes and task reload, multi-selection, 18 AI URL actions (browser suppressed), wallpaper gallery, timer start/pause, Eco, Gaming, 4 palettes, 2 PDF conversions. OS integrations require separate testing.

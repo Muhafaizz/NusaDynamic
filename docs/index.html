@@ -7,64 +7,49 @@
 main,header,footer{width:min(1100px,92%);margin:auto}header,footer,.actions,.month{display:flex;align-items:center;justify-content:space-between}header{padding:26px 0}a{color:inherit;text-decoration:none}header a{font-size:14px;color:#cccad8}.brand{display:flex;gap:10px;align-items:center;letter-spacing:-.6px;font-size:20px}.mark{width:36px;height:26px;background:var(--mint);border-radius:6px 6px 13px 13px;display:grid;place-items:center}.mark:before{content:"";width:16px;height:4px;background:#181727;border-radius:3px}
 .hero{padding:55px 0 52px;display:flex;align-items:end;justify-content:space-between;gap:24px}.tag{color:var(--mint);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
 h1{font-size:clamp(46px,6.6vw,84px);line-height:1.01;letter-spacing:-.065em;margin:17px 0 0}h1 span{color:#a9a7c0}
-p{color:#bcbacd;margin:0 0 23px}.info{max-width:355px}.actions{justify-content:start;gap:19px;font-size:14px}.primary{background:var(--mint);color:#092427;font-weight:700;padding:12px 20px;border-radius:50px}.actions a:hover,header a:hover{text-decoration:underline}
+p{color:#bcbacd;margin:0 0 23px}.info{max-width:355px}.actions{justify-content:start;gap:16px;font-size:14px;flex-wrap:wrap}.primary{background:var(--mint);color:#092427;font-weight:700;padding:12px 20px;border-radius:50px}.actions a:hover,header a:hover{text-decoration:underline}
 .scene{border-radius:24px;overflow:hidden;position:relative;min-height:444px;background:#834e75 url(sky.jpg) center 55%/cover;box-shadow:inset 0 0 0 1px #ffffff1c;display:flex;align-items:start;justify-content:center}
 .scene small{position:absolute;bottom:15px;left:20px;padding:4px 11px;background:#15111dba;border-radius:20px;color:#fff;font-size:11px}
-.island{width:680px;position:absolute;transform-origin:top center;background:linear-gradient(165deg,#49415eea,#252432f6 50%,#0f1018fc);backdrop-filter:blur(20px);height:336px;box-shadow:0 24px 50px #160e2470;border-radius:0 0 30px 30px;padding:14px 20px 19px;color:#faf9ff;font-size:14px}
-.icons{display:flex;align-items:center;justify-content:space-around;margin:1px 0 19px;color:#d7d3e4}
-.icons div{height:30px;padding:1px 8px}.icons div.sel{color:var(--mint)}.sel:after{display:block;content:"";background:currentColor;border-radius:5px;margin:3px auto;width:5px;height:5px}
-svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
-.layout{display:grid;grid-template-columns:265px auto}.left{width:235px}.date{display:flex;align-items:center;gap:14px;height:78px}.date strong{font-size:60px;letter-spacing:-3px;line-height:1.1}.date b{color:var(--mint);font-size:17px}.muted{color:#c3bfd1;font-size:13px}.note{margin:16px 0 43px}.blank,.zone{background:#ffffff16;border:1px solid #ffffff0e;padding:7px 12px;border-radius:12px;color:#c7c4d2}.blank{width:184px}.add,.month span{background:#ffffff19;border-radius:12px;padding:6px 12px}.add{background:var(--mint);color:#0e1521;font-size:19px;line-height:25px}.zone{text-align:center;color:white;font-size:13px;margin-top:6px}.month{height:40px}.month b{font-size:18px;flex:1}.month span{margin-left:6px;padding:5px 12px;font-size:13px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;grid-auto-rows:30px}.days i{font-size:12px;color:#c5c2d4;font-style:normal}.days em{color:#818096;font-style:normal}.days strong{background:var(--mint);color:#091a21;border-radius:17px;width:35px;line-height:28px;margin:auto}
-section.copy{margin:70px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:6%}h2{font-size:28px;letter-spacing:-1px;margin:0 0 12px}footer{padding:20px 0 50px;border-top:1px solid #ffffff22;color:#aaa7bb;font-size:13px}
+
+.show{width:min(680px,94%);filter:drop-shadow(0 18px 25px #1e0c254d);height:auto;display:block}
+.scene small{font-size:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px auto;max-width:940px}
+button{color:#c6c6d4;font:500 14px/1.5 "Segoe UI",sans-serif;padding:7px 16px;border:1px solid #ffffff1f;background:#181820;border-radius:24px;cursor:pointer}
+button:hover{color:white;border-color:#a9a7c0}
+button[aria-pressed=true]{background:var(--mint);color:#10141c}
+.footlink{color:var(--mint);text-decoration:underline}
+@media(max-width:540px){.scene small{bottom:6px;left:10px;font-size:12px;padding:3px 6px}.scene{min-height:240px!important}button{padding:6px 10px}.info{font-size:16px}.actions{gap:13px}.primary{padding:11px 15px}}
 @media(max-width:830px){.hero{display:block;padding-top:25px}.info{margin-top:25px;max-width:500px}.scene{min-height:0;height:58vw;border-radius:16px}section.copy{grid-template-columns:1fr;gap:15px;margin-top:40px}}
 </style></head>
-<body><header><b class="brand"><i class="mark"></i>Nusa Island</b><a href="#cara">Cara pakai ↓</a></header>
+<body><header><b class="brand"><i class="mark"></i>Nusa Island</b><a href="#cara">Cara pakai</a></header>
 <main>
-<div class="hero"><div><div class="tag">Windows x64 &nbsp; / &nbsp; Beta 0.1</div><h1>Di atas layar.<br><span>Dekat saat perlu.</span></h1></div>
-<div class="info"><p>Arahkan kursor ke garis kecil di atas layar untuk melihat kalender, memindahkan file, atau mengatur musik tanpa berpindah jendela.</p>
-<div class="actions"><a class="primary" id="release" href="#cara">Panduan beta ↓</a><a id="repo" href="https://github.com/Muhafaizz/NusaDynamic">GitHub ↗</a></div></div></div>
-<div class="scene"><div class="island" role="img" aria-label="Ilustrasi tampilan kalender Nusa Island, Sabtu 26 Desember 2026">
-<div class="icons"></div>
-<div class="layout"><div class="left"><div class="date"><strong>26</strong><div><b>Sabtu</b><div class="muted">Hari ini &nbsp; · &nbsp; W52</div><div>03:45:00</div></div></div>
-<div class="muted note">Belum ada tugas</div><div class="month"><div class="blank">Tambah tugas</div><div class="add">＋</div></div><div class="zone">◷ &nbsp; Makassar · UTC+8</div></div>
-<div><div class="month"><b>Desember 2026</b><span>Kini</span><span>‹</span><span>›</span></div><div class="days"></div></div></div>
-</div><small>Ilustrasi kalender &nbsp; / &nbsp; Data contoh</small></div>
+<div class="hero"><div><div class="tag">Windows x64 &nbsp; / &nbsp; Rust &nbsp; / &nbsp; Beta 0.3.0</div><h1>Di atas layar.<br><span>Dekat saat perlu.</span></h1></div>
+<div class="info"><p>Arahkan kursor ke garis kecil di atas layar untuk melihat kalender, menyalin file, atau mengatur musik tanpa berpindah jendela.</p>
+<div class="actions"><a class="primary" id="release" href="https://github.com/Muhafaizz/NusaDynamic/releases/download/v0.3.0-beta.1/Nusa-Setup-x64.exe">Unduh installer</a><a href="https://github.com/Muhafaizz/NusaDynamic/releases/download/v0.3.0-beta.1/Nusa-Windows-x64.zip">ZIP portable</a><a id="repo" href="https://github.com/Muhafaizz/NusaDynamic">Kode sumber</a></div></div></div>
+<div class="scene"><img class="show" width="680" height="340" alt="Panel Kalender Nusa di Windows" src="media/calendar.png"><small id="caption" aria-live="polite">Kalender · Render uji Windows</small></div>
+<nav aria-label="Lihat panel Nusa"></nav>
+<section id="video" style="max-width:920px;margin:58px auto 0"><h2>Uji di Windows</h2><a class="footlink" href="https://github.com/Muhafaizz/NusaDynamic/actions/runs/51906269833">Lihat hasil pengujian di GitHub</a><p>Ikuti pengujian otomatis selama 28 detik, dari membuat tugas hingga mengganti tema. Video ini disusun dari hasil render panel Rust di Windows dengan data contoh.</p><video controls muted playsinline preload="metadata" style="width:100%;border-radius:18px;background:#1b1b23" src="media/nusa-windows.mp4" aria-label="Rekaman uji otomatis Nusa Island di Windows"></video></section>
 <section class="copy" id="cara"><div><h2>Mulai dari satu garis</h2>
-<p>Ekstrak seluruh ZIP di Windows 11 x64. Jalankan <b>Nusa.exe</b> dengan folder Assets di sebelahnya. Arahkan kursor ke tengah tepi atas layar. Tekan Esc untuk menutup panel.</p>
-<p id="status">Versi beta sedang diuji. Belum ada unduhan publik yang terverifikasi.</p></div><div><h2>Yang tersimpan di laptop</h2>
-<p>Catatan, tugas, dan durasi aplikasi tersimpan lokal. Rak sementara menerima file dan teks pilihanmu. Isi rak hilang setelah Nusa ditutup.</p>
-<p>Cuaca menggunakan Open-Meteo saat diminta. Pintasan AI membuka browser. Dukungan sensor, perekaman, dan media bergantung pada Windows dan aplikasi yang digunakan.</p></div></section>
-</main><footer><b>Nusa Island</b><span>Windows x64 &nbsp; · &nbsp; Bahasa Indonesia</span></footer>
+<p>Jalankan installer di Windows 11 x64 atau ekstrak seluruh ZIP portable dan buka <b>Nusa.exe</b>. Arahkan kursor ke tengah tepi atas layar. Tekan Esc untuk menciutkan panel.</p>
+<p>Di Pengaturan, pilih <b>Preferensi</b> untuk mengatur mode Eco, Gaming, tema, mulai saat masuk dan pemeriksaan pembaruan.</p>
+<p>Jika VCRUNTIME140.dll belum tersedia, gunakan <a class="footlink" href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Visual C++ Redistributable x64 dari Microsoft</a>.</p><p id="status">Paket beta belum ditandatangani. <a class="footlink" href="https://github.com/Muhafaizz/NusaDynamic/releases/tag/v0.3.0-beta.1">Periksa berkas dan SHA-256 di GitHub</a>.</p></div><div><h2>Yang tersimpan di laptop</h2>
+<p>Catatan, tugas, dan durasi aplikasi tersimpan lokal. Rak sementara menerima file dan teks pilihanmu. Daftar rak hilang saat Nusa ditutup. Salinan gambar dan teks gabungan bisa tertinggal di folder Rak.</p>
+<p>Cuaca menggunakan Open-Meteo saat diminta. Ke-18 pintasan AI membuka browser. Pemeriksaan pembaruan memakai GitHub bila diaktifkan. Dukungan sensor, perekaman, dan media bergantung pada Windows dan aplikasi yang digunakan.</p></div></section>
+</main><footer><b>Nusa Island</b><span>Written in Rust &nbsp; · &nbsp; Windows x64</span></footer>
 <script>
-const shapes=[
-'M9 18V5L20 3V16M9 18a3 3 0 1 1-3-3h3M20 16a3 3 0 1 1-3-3h3',
-'M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6',
-'M12 3v3M9 3h6M6 7h12q3 0 3 3v7q0 3-3 3H6q-3 0-3-3v-7q0-3 3-3M8 12v2M16 12v2M10 17h4',
-'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h1M13 14h1M8 17h1',
-'M3 3h18v18H3zM7 12l3 3 7-7',
-'M4 3h16v12l-6 6H4zM14 21v-6h6',
-'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
-'M3 3h18v18H3zM3 17l6-6 5 5 2-2 5 5M15 8h1',
-'M3 7h5l2-3h4l2 3h5v13H3zM16 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0',
-'M4 7h16l-4-4M20 17H4l4 4',
-'M2 4h20v16H2zM4 13h4l3-6 3 10 3-5h3',
-'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 5v7h6',
-'M7 19h11a4 4 0 0 0 0-8 6 6 0 0 0-12 1 3.5 3.5 0 0 0 1 7M18 4l1-2M21 8h2',
-'M20 14a8 8 0 1 1-16 0a8 8 0 1 1 16 0M12 2v4M9 2h6M12 14l3-4M18 8l2-2',
-'M4 5h5M13 5h7M4 12h10M18 12h2M4 19h3M11 19h9M9 3h4v4H9zM14 10h4v4h-4zM7 17h4v4H7z'
-];
-document.querySelector('.icons').innerHTML=shapes.map((s,i)=>'<div class="'+(i==3?'sel':'')+'"><svg viewBox="0 0 24 24"><path d="'+s+'"/></svg></div>').join('');
-document.querySelector('.days').innerHTML=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>'<i>'+x+'</i>').join('')+Array.from({length:42},(_,i)=>{let d=new Date(2026,11,i-1),tag=d.getMonth()!=11?'em':d.getDate()==26?'strong':'span';return '<'+tag+'>'+d.getDate()+'</'+tag+'>'}).join('');
-function fit(){document.querySelector('.island').style.transform='scale('+Math.min(1,document.querySelector('.scene').clientWidth/726)+')'}
-fit();addEventListener('resize',fit);
-const parts=location.pathname.split('/').filter(Boolean),name=location.hostname.split('.')[0];
-if(location.hostname.endsWith('.github.io')&&parts.length&&/^[A-Za-z0-9_.-]+$/.test(parts[0])){
- const slug='Muhafaizz/NusaDynamic',repo=document.getElementById('repo');
- repo.hidden=false;repo.href='https://github.com/'+slug;
- fetch('https://api.github.com/repos/'+slug+'/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
- let file=r?.assets?.find(x=>x.name==='Nusa-Windows-x64.zip');
- if(file){let a=document.getElementById('release');a.href=file.browser_download_url;a.textContent='Unduh ZIP ↓';document.getElementById('status').textContent='Unduhan dari GitHub Releases · '+r.tag_name;}
- }).catch(()=>{});
-}
+const files={"Kalender": "calendar", "Tugas": "tasks", "Catatan": "notes", "Rak file": "shelf", "AI 01–06": "ai-1", "AI 07–12": "ai-2", "AI 13–18": "ai-3", "Media": "media", "Pencarian": "search", "Wallpaper": "wallpaper", "Tangkapan": "capture", "Konversi": "convert", "Sistem": "system", "Waktu layar": "usage", "Cuaca": "weather", "Timer": "timer", "Pengaturan": "settings", "Preferensi": "options", "Senja": "sunset", "Angkasa": "sky", "Lumut": "forest"};
+const labels=Object.keys(files);
+const panel=document.querySelector('.show'), caption=document.getElementById('caption'), nav=document.querySelector('nav');
+labels.forEach((name,i)=>{
+  const b=document.createElement('button');
+  b.type='button'; b.textContent=name;
+  b.setAttribute('aria-pressed',i===0);
+  b.onclick=()=>{
+    panel.src='media/'+files[name]+'.png';
+    panel.alt='Panel '+name+' Nusa di Windows';
+    caption.textContent=name+' · Render uji Windows';
+    for(const other of nav.children)other.setAttribute('aria-pressed',other===b);
+  };
+  nav.appendChild(b);
+});
 </script></body></html>

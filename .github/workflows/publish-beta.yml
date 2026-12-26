@@ -1,0 +1,39 @@
+name: Publish Nusa beta
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-beta.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Muhafaizz/NusaDynamic' && github.event.head_commit.message == 'Publish tested Nusa Island v0.3.0-beta.1'
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: Muhafaizz/NusaDynamic
+      TARGET: 35169f39bcf6fed3abf8fb5eb0fb022c256099d2
+      RUN_ID: '51906269833'
+      TAG: v0.3.0-beta.1
+    steps:
+      - name: Check source and Windows result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh run view "$RUN_ID" --json headSha --jq .headSha)" = "$TARGET"
+          test "$(gh run view "$RUN_ID" --json conclusion --jq .conclusion)" = success
+      - name: Retrieve tested Windows packages
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '51906269833'
+          name: Nusa-Windows-x64-build
+      - name: Verify checksums and publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          sha256sum --check SHA256SUMS.txt
+          gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --title 'Nusa Island 0.3.0 Beta 1 · Windows x64' \
+            --notes 'Pilih Nusa-Setup-x64.exe untuk pemasangan per pengguna atau Nusa-Windows-x64.zip untuk versi portable. Ditulis ulang dalam Rust dengan 18 pintasan AI, mode Eco dan Gaming, tema, opsi mulai saat masuk, dan cek pembaruan. Paket beta belum ditandatangani. Periksa SHA256SUMS.txt dan baca petunjuk sebelum mencoba. [Pengujian Windows](https://github.com/Muhafaizz/NusaDynamic/actions/runs/51906269833).' \
+            Nusa-Setup-x64.exe Nusa-Windows-x64.zip SHA256SUMS.txt
